@@ -1,7 +1,4 @@
-const PHONE="905367337056";
-const COLORS=[{id:"black",hex:"#16110f"},{id:"brown",hex:"#4a2f26"},{id:"camel",hex:"#b08d5b"}];
-const VIDEOS=[{n:1,k:"lookbook"},{n:2,k:"lookbook"},{n:3,k:"lookbook"},{n:4,k:"showroom"},{n:5,k:"showroom"},{n:6,k:"showroom"},{n:7,k:"showroom"}];
-const T={
+export const T={
 ru:{title:"Chiffon Line — женская одежда оптом от производителя",nav1:"Модели",nav2:"Видео",nav3:"Почему мы",nav4:"Как заказать",nav5:"Контакты",navcta:"Связаться",
 eyebrow:"Chiffon Line · Турция",h1:"Женская одежда <em>оптом</em><br>напрямую от производителя",
 lead:"Изящные модели с кристаллами, качественный трикотаж и воздушные платья. Оптовые заказы отправляем по всему миру.",
@@ -70,38 +67,7 @@ f4h:"New arrivals on Telegram",f4:"We post new styles and current items in our c
 d_eye:"How to order",d_h:"Three simple steps",s1:"Choose styles on Telegram or Instagram",s2:"Message us and ask about wholesale terms",s3:"We confirm the order and ship it to your address",
 k_h:"Let's work together",k_p:"Write to us — we'll tell you about wholesale terms and delivery.",foot:"Women's fashion wholesale · Worldwide delivery",
 wa:"Hello! I'm interested in a wholesale order.",wac:"Hello! I'm interested in the crystal-trimmed set, colour: "}};
-let L=localStorage.l&&T[localStorage.l]?localStorage.l:"ru",col="black";
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const wa=t=>"https://wa.me/"+PHONE+"?text="+encodeURIComponent(t);
-function render(){
- const t=T[L];document.documentElement.lang=L==="kz"?"kk":L;document.title=t.title;
- $$("[data-i]").forEach(e=>{if(t[e.dataset.i]!==undefined)e.innerHTML=t[e.dataset.i]});
- $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
- $$("[data-wa]").forEach(a=>a.href=wa(t.wa));
- $("#sealtxt").textContent=t.seal.repeat(2);
- const row=t.m.map(x=>`<span>${x}</span>`).join("");$("#mq").innerHTML=row.repeat(6);
- $("#sw").innerHTML=COLORS.map(c=>`<button class="${c.id===col?"on":""}" data-c="${c.id}" style="background:${c.hex}" aria-label="${t.colors[c.id]}"></button>`).join("");
- $("#thumbs").innerHTML=COLORS.map(c=>`<button class="${c.id===col?"on":""}" data-c="${c.id}" aria-label="${t.colors[c.id]}"><img src="media/photos/${c.id}.jpg" alt=""></button>`).join("");
- $$("#sw button,#thumbs button").forEach(b=>b.onclick=()=>{col=b.dataset.c;pick()});
- $("#rail").innerHTML=VIDEOS.map(v=>`<div class="vcard" data-n="${v.n}"><video src="media/video/v${v.n}.mp4" poster="media/posters/v${v.n}.jpg" muted loop playsinline preload="none"></video><span>${t.vk[v.k]}</span></div>`).join("");
- $$(".vcard").forEach(c=>{c.onclick=()=>openV(c.dataset.n);vio.observe(c)});
- pick();
-}
-function pick(){
- const t=T[L];$$("#stage img").forEach(i=>i.classList.toggle("on",i.dataset.c===col));
- $$("#sw button,#thumbs button").forEach(b=>b.classList.toggle("on",b.dataset.c===col));
- $("#cname").textContent=t.colors[col];$("#ccta").href=wa(t.wac+t.colors[col]);
-}
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector("video");if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.5});
-const modal=$("#modal"),mv=$("#mv");
-function openV(n){mv.src="media/video/v"+n+".mp4";modal.classList.add("on");mv.play().catch(()=>{})}
-function closeV(){modal.classList.remove("on");mv.pause();mv.removeAttribute("src")}
-modal.onclick=e=>{if(e.target!==mv)closeV()};addEventListener("keydown",e=>e.key==="Escape"&&closeV());
-$$(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.l=L;render()});
-$(".arr.l").onclick=()=>$("#rail").scrollBy({left:-520,behavior:"smooth"});$(".arr.r").onclick=()=>$("#rail").scrollBy({left:520,behavior:"smooth"});
-$("#y").textContent=new Date().getFullYear();
-const nav=$("#nav");addEventListener("scroll",()=>nav.classList.toggle("s",scrollY>40),{passive:true});
-render();
-$$(".hero-txt>*,.info>*,.feats>div,.steps li,.head,.stage").forEach(e=>e.classList.add("rv"));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-$$(".rv").forEach(e=>io.observe(e));
+
+export const PHONE="905367337056";
+export const COLORS=[{id:"black",hex:"#16110f"},{id:"brown",hex:"#4a2f26"},{id:"camel",hex:"#b08d5b"}];
+export const VIDEOS=[{n:1,k:"lookbook"},{n:2,k:"lookbook"},{n:3,k:"lookbook"},{n:4,k:"showroom"},{n:5,k:"showroom"},{n:6,k:"showroom"},{n:7,k:"showroom"}];

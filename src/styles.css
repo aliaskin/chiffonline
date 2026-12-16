@@ -71,3 +71,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding
 .x{position:absolute;top:14px;right:22px;background:none;border:0;color:#fff;font-size:44px;cursor:pointer;line-height:1}
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s,transform 1s}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){#menu,.pill{display:none}.hero{grid-template-columns:1fr;padding-top:100px}.hero-vis{order:-1;margin-bottom:10px}.arch{width:62%}.split{grid-template-columns:1fr;gap:34px}.sec{padding:76px 5vw}.brand b{font-size:18px}.vcard{width:200px}.arr{display:none}.seal{width:92px;height:92px}}
+
+.progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform-origin:0 50%}
+.sw button{position:relative;outline:none!important}.sw .ring{position:absolute;inset:-6px;border:2px solid var(--gold);border-radius:50%}
+.stage img{opacity:1!important;transform:none;transition:none}
+.float{border:0;padding:0;background:none;animation:none;aspect-ratio:auto}.float img{width:100%;aspect-ratio:3/4.2;object-fit:cover;border-radius:10px;border:5px solid #fff;box-shadow:0 18px 40px #0003;display:block}
+.feat>div{border-top:1px solid #0002;padding-top:22px}.feats>div{border-top:0;padding-top:0}
+.vcard{transition:box-shadow .4s}.vcard:hover{box-shadow:0 24px 50px #0008}
+.modal{display:grid}
+.fab{overflow:visible}.pulse{position:absolute;inset:0;border-radius:50%;background:#25d366;animation:pl 2.4s ease-out infinite;z-index:-1}
+@keyframes pl{to{transform:scale(1.7);opacity:0}}
+.hero-txt em{background:linear-gradient(90deg,#b08a4e,#e4c58c,#b08a4e);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:200%}}
